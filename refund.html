@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund Policy — K-Beauty Reg Diff</title>
+<meta name="description" content="Refund and cancellation policy for K-Beauty Reg Diff. 30-day money-back guarantee.">
+<style>
+  :root {
+    --ink: #101418;
+    --muted: #5b6672;
+    --line: #e3e6ea;
+    --bg: #fbfbf9;
+    --card: #ffffff;
+    --accent: #145a5a;
+    --accent-soft: #e8f3f1;
+    --warn: #8a4b1f;
+    --ok: #1c5e3f;
+    --danger: #9b2c1f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 17px; line-height: 1.62;
+  }
+  .draft {
+    background: #2b2b2b; color: #f2f2f2; font-size: 13px; letter-spacing: .02em;
+    padding: 8px 16px; text-align: center;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header.top { border-bottom: 1px solid var(--line); background: var(--card); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 700; letter-spacing: -.01em; font-size: 18px; }
+  .brand span { color: var(--accent); }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero { padding: 72px 0 48px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: 46px; line-height: 1.14; letter-spacing: -.02em; margin: 14px 0 18px; max-width: 780px; }
+  .lede { font-size: 19px; color: #333c46; max-width: 700px; margin: 0 0 30px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 16px;
+  }
+  .btn:hover { background: #0e4141; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid #b7d3d1; }
+  .note { color: var(--muted); font-size: 14px; }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 27px; letter-spacing: -.01em; margin: 0 0 8px; }
+  h2 + p.sub { color: var(--muted); margin-top: 0; max-width: 720px; }
+  h3 { font-size: 18px; margin: 26px 0 6px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 26px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 26px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .card h3 { margin-top: 0; }
+  .card p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .step-no { font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: .06em; }
+  pre {
+    background: #0f1622; color: #e6edf5; border-radius: 12px; padding: 20px 22px;
+    overflow-x: auto; font-size: 13.5px; line-height: 1.5; margin: 18px 0 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  p code, li code, td code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15.5px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  td a { color: var(--accent); }
+  .tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+  .tag.critical { background: #f8d7da; color: #7a1a12; }
+  .tag.high { background: #fdecea; color: var(--danger); }
+  .tag.medium { background: #fdf3e3; color: var(--warn); }
+  .tag.low { background: #eef1f5; color: #46505c; }
+  .tag.info { background: #eef1fa; color: #1f3a8a; }
+  .scale { display: grid; grid-template-columns: 110px 1fr; gap: 8px 16px; margin: 18px 0 0; font-size: 15px; }
+  .scale dt { margin: 0; }
+  .scale dd { margin: 0; color: #3a444f; }
+  .pricing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 26px; }
+  .price { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 26px 24px; }
+  .price.featured { border-color: #a9cfcc; box-shadow: 0 8px 30px rgba(20, 90, 90, .08); }
+  .price .amount { font-size: 40px; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 2px; }
+  .price .amount small { font-size: 16px; font-weight: 500; color: var(--muted); }
+  .price ul { margin: 16px 0 0; padding-left: 18px; color: #3a444f; font-size: 15px; }
+  .price li { margin: 6px 0; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .05em;
+          text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+          padding: 4px 10px; border-radius: 999px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 20px; }
+  .two ul { margin: 8px 0 0; padding-left: 20px; }
+  .two li { margin: 7px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; float: right; color: var(--muted); }
+  details[open] summary::after { content: "–"; }
+  details p { color: #3a444f; margin: 10px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0 60px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer .fine { flex-basis: 100%; max-width: 760px; margin-top: 8px; }
+  @media (max-width: 860px) {
+    .grid4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 780px) {
+    h1 { font-size: 34px; }
+    .grid2, .grid4, .pricing, .two { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 32px; }
+    nav { display: none; }
+  }
+  /* legal pages */
+  .legal-page { padding: 48px 0 56px; }
+  .legal-page h1 { font-size: 38px; margin: 10px 0 6px; }
+  .legal-page .meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+  .legal-page h2 { font-size: 21px; margin: 34px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .legal-page h2:first-of-type { border-top: none; padding-top: 0; }
+  .legal-page p, .legal-page li { color: #2c353f; }
+  .legal-page ul, .legal-page ol { padding-left: 22px; margin: 10px 0; }
+  .legal-page li { margin: 6px 0; }
+  .legal-page a { color: var(--accent); }
+  .legal-page .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 18px 0; }
+  .legal-page .box p { margin: 0; }
+  footer .legal-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; }
+  footer .legal-nav a { color: var(--accent); text-decoration: none; }
+  footer .legal-nav a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none;">K-Beauty <span>Reg Diff</span></a></div>
+    <nav>
+      <a href="index.html#changes">Recent changes</a>
+      <a href="index.html#response">Response</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="legal-page">
+      <div class="eyebrow">Legal</div>
+      <h1>Refund Policy</h1>
+      <p class="meta">Last updated: 20 December 2026</p>
+
+      <h2>1. 30-day money-back guarantee</h2>
+      <p>
+        If you are not satisfied with a paid K-Beauty Reg Diff plan, you can request a full refund within 30
+        days of the date of the charge. This applies to a monthly subscription, an annual subscription and
+        any later renewal charge.
+      </p>
+
+      <h2>2. How to request a refund</h2>
+      <p>Refunds are handled by Paddle, our Merchant of Record:</p>
+      <ul>
+        <li>go to <a href="https://paddle.net/" rel="noopener">paddle.net</a> and choose the purchase you want refunded, or use the link in your Paddle receipt; or</li>
+        <li>email us at kbeautyreg.hq@gmail.com with the order or invoice number and the reason for the request, and we will help pass it to Paddle.</li>
+      </ul>
+      <p>Requests made within the 30-day window are approved.</p>
+
+      <h2>3. Cancellation</h2>
+      <p>
+        You can cancel your subscription at any time, either from the link in your receipt or by emailing
+        kbeautyreg.hq@gmail.com. Cancellation stops future billing and takes effect at the end of the current
+        billing period; you keep access to the Service until that date. A cancellation is not a refund by
+        itself, but you can still request a refund within the 30-day window above.
+      </p>
+
+      <h2>4. How refunds are paid</h2>
+      <p>
+        Approved refunds are returned to the original payment method through Paddle. The time it takes for the
+        refund to appear depends on your bank or card issuer. Paddle&rsquo;s own
+        <a href="https://www.paddle.com/legal/refund-policy" rel="noopener">Refund Policy</a> and
+        <a href="https://www.paddle.com/legal/checkout-buyer-terms" rel="noopener">Buyer Terms</a> also apply.
+      </p>
+
+      <h2>5. Your statutory rights</h2>
+      <p>Nothing in this policy limits any rights you may have under mandatory consumer law that applies to you.</p>
+
+      <h2>6. Questions</h2>
+      <p>
+        Email kbeautyreg.hq@gmail.com or contact Paddle at
+        <a href="https://paddle.net/" rel="noopener">paddle.net</a>.
+      </p>
+
+      <p><a href="index.html">&larr; Back to K-Beauty Reg Diff</a></p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>K-Beauty Reg Diff &mdash; Korea cosmetic ingredient changes as structured diffs.</div>
+    <div>Contact: <a href="mailto:kbeautyreg.hq@gmail.com" style="color:inherit;">kbeautyreg.hq@gmail.com</a></div>
+    <nav class="legal-nav" aria-label="Legal">
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

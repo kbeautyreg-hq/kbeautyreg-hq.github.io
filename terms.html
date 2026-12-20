@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service — K-Beauty Reg Diff</title>
+<meta name="description" content="Terms of Service for K-Beauty Reg Diff, the MFDS cosmetic ingredient diff API.">
+<style>
+  :root {
+    --ink: #101418;
+    --muted: #5b6672;
+    --line: #e3e6ea;
+    --bg: #fbfbf9;
+    --card: #ffffff;
+    --accent: #145a5a;
+    --accent-soft: #e8f3f1;
+    --warn: #8a4b1f;
+    --ok: #1c5e3f;
+    --danger: #9b2c1f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 17px; line-height: 1.62;
+  }
+  .draft {
+    background: #2b2b2b; color: #f2f2f2; font-size: 13px; letter-spacing: .02em;
+    padding: 8px 16px; text-align: center;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header.top { border-bottom: 1px solid var(--line); background: var(--card); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 700; letter-spacing: -.01em; font-size: 18px; }
+  .brand span { color: var(--accent); }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero { padding: 72px 0 48px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: 46px; line-height: 1.14; letter-spacing: -.02em; margin: 14px 0 18px; max-width: 780px; }
+  .lede { font-size: 19px; color: #333c46; max-width: 700px; margin: 0 0 30px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 16px;
+  }
+  .btn:hover { background: #0e4141; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid #b7d3d1; }
+  .note { color: var(--muted); font-size: 14px; }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 27px; letter-spacing: -.01em; margin: 0 0 8px; }
+  h2 + p.sub { color: var(--muted); margin-top: 0; max-width: 720px; }
+  h3 { font-size: 18px; margin: 26px 0 6px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 26px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 26px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .card h3 { margin-top: 0; }
+  .card p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .step-no { font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: .06em; }
+  pre {
+    background: #0f1622; color: #e6edf5; border-radius: 12px; padding: 20px 22px;
+    overflow-x: auto; font-size: 13.5px; line-height: 1.5; margin: 18px 0 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  p code, li code, td code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15.5px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  td a { color: var(--accent); }
+  .tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+  .tag.critical { background: #f8d7da; color: #7a1a12; }
+  .tag.high { background: #fdecea; color: var(--danger); }
+  .tag.medium { background: #fdf3e3; color: var(--warn); }
+  .tag.low { background: #eef1f5; color: #46505c; }
+  .tag.info { background: #eef1fa; color: #1f3a8a; }
+  .scale { display: grid; grid-template-columns: 110px 1fr; gap: 8px 16px; margin: 18px 0 0; font-size: 15px; }
+  .scale dt { margin: 0; }
+  .scale dd { margin: 0; color: #3a444f; }
+  .pricing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 26px; }
+  .price { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 26px 24px; }
+  .price.featured { border-color: #a9cfcc; box-shadow: 0 8px 30px rgba(20, 90, 90, .08); }
+  .price .amount { font-size: 40px; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 2px; }
+  .price .amount small { font-size: 16px; font-weight: 500; color: var(--muted); }
+  .price ul { margin: 16px 0 0; padding-left: 18px; color: #3a444f; font-size: 15px; }
+  .price li { margin: 6px 0; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .05em;
+          text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+          padding: 4px 10px; border-radius: 999px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 20px; }
+  .two ul { margin: 8px 0 0; padding-left: 20px; }
+  .two li { margin: 7px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; float: right; color: var(--muted); }
+  details[open] summary::after { content: "–"; }
+  details p { color: #3a444f; margin: 10px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0 60px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer .fine { flex-basis: 100%; max-width: 760px; margin-top: 8px; }
+  @media (max-width: 860px) {
+    .grid4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 780px) {
+    h1 { font-size: 34px; }
+    .grid2, .grid4, .pricing, .two { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 32px; }
+    nav { display: none; }
+  }
+  /* legal pages */
+  .legal-page { padding: 48px 0 56px; }
+  .legal-page h1 { font-size: 38px; margin: 10px 0 6px; }
+  .legal-page .meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+  .legal-page h2 { font-size: 21px; margin: 34px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .legal-page h2:first-of-type { border-top: none; padding-top: 0; }
+  .legal-page p, .legal-page li { color: #2c353f; }
+  .legal-page ul, .legal-page ol { padding-left: 22px; margin: 10px 0; }
+  .legal-page li { margin: 6px 0; }
+  .legal-page a { color: var(--accent); }
+  .legal-page .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 18px 0; }
+  .legal-page .box p { margin: 0; }
+  footer .legal-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; }
+  footer .legal-nav a { color: var(--accent); text-decoration: none; }
+  footer .legal-nav a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none;">K-Beauty <span>Reg Diff</span></a></div>
+    <nav>
+      <a href="index.html#changes">Recent changes</a>
+      <a href="index.html#response">Response</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="legal-page">
+      <div class="eyebrow">Legal</div>
+      <h1>Terms of Service</h1>
+      <p class="meta">Last updated: 20 December 2026</p>
+
+      <h2>1. Who we are and what these Terms cover</h2>
+      <p>
+        These Terms of Service (&ldquo;Terms&rdquo;) are an agreement between you (&ldquo;you&rdquo; or
+        &ldquo;Customer&rdquo;) and K-Beauty Reg Diff (&ldquo;we&rdquo;,
+        &ldquo;us&rdquo;, &ldquo;our&rdquo;), the operator of the K-Beauty Reg Diff service and of the website
+        at <a href="https://kbeautyreg-hq.github.io/">https://kbeautyreg-hq.github.io/</a> (the &ldquo;Site&rdquo;).
+      </p>
+      <p>
+        By accessing the Site, requesting a sample or subscribing to the service, you agree to these Terms and
+        to our <a href="refund.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>. If you
+        use the service on behalf of a company or other organisation, you confirm that you have authority to
+        bind that organisation to these Terms. If you do not agree, do not use the service.
+      </p>
+
+      <h2>2. The service</h2>
+      <p>
+        K-Beauty Reg Diff turns published notices of the Korean Ministry of Food and Drug Safety (MFDS) about
+        cosmetic ingredients into structured English records: ingredient name in English and Korean, CAS
+        number, change type, before and after limit, conditions, effective and transitional dates, notice
+        number, severity, a plain-English summary and a link to the official MFDS source page. You can query
+        the records through the API (<code>GET /v1/diffs</code>), keep a watch list of up to 100 ingredients
+        and receive webhook or email alerts when a new record matches (the &ldquo;Service&rdquo;).
+      </p>
+      <p>
+        The Service provides source facts and links only. It is not legal, regulatory or compliance advice.
+        We are not affiliated with the Ministry of Food and Drug Safety (MFDS). The Korean original published
+        by MFDS prevails; always verify a record against the official source link it carries. Interpretation
+        and product decisions stay with your regulatory team.
+      </p>
+
+      <h2>3. Eligibility and accounts</h2>
+      <ul>
+        <li>The Service is intended for businesses and professional users. You must be at least 18 years old and able to enter into a contract.</li>
+        <li>You must give accurate contact and billing information and keep it up to date.</li>
+        <li>You are responsible for keeping API keys, webhook secrets and account credentials confidential and for all activity under your account. Tell us promptly at kbeautyreg.hq@gmail.com if you believe a credential has been compromised.</li>
+      </ul>
+
+      <h2>4. Plans, billing and taxes</h2>
+      <p>One plan is offered, with monthly or annual billing, as shown in the <a href="index.html#pricing">Pricing</a> section of the Site:</p>
+      <ul>
+        <li><strong>Monthly</strong> &mdash; $49 per month: 3,000 API calls per month, up to 100 watched ingredients checked against every new diff, webhook alerts for changes that hit your list, and the full diff history with official source URLs.</li>
+        <li><strong>Annual</strong> &mdash; $490 per year (two months free compared with monthly billing): everything in the monthly plan.</li>
+      </ul>
+      <p>
+        Prices are in US dollars and exclude any local tax (such as VAT, GST or sales tax), which is calculated
+        at checkout. Subscriptions renew automatically each month or year at the then-current price until you
+        cancel. You can cancel at any time; cancellation stops future renewals and takes effect at the end of
+        the current billing period, and you keep access to the Service until then. We will give advance notice
+        by email before a price change applies to your subscription.
+      </p>
+      <div class="box">
+      <p><strong>Merchant of Record.</strong> Our order process is conducted by our online reseller
+      Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all
+      customer service inquiries and handles returns.</p>
+    </div>
+      <p>
+        This means your payment is processed by Paddle as the reseller of the Service, your invoice and receipt
+        are issued by Paddle, and Paddle&rsquo;s
+        <a href="https://www.paddle.com/legal/checkout-buyer-terms" rel="noopener">Buyer Terms</a> and
+        <a href="https://www.paddle.com/legal/refund-policy" rel="noopener">Refund Policy</a> apply to the
+        purchase in addition to these Terms. Paddle handles buyer support inquiries and returns. We never
+        receive or store your full card number.
+      </p>
+
+      <h2>5. Refunds and cancellation</h2>
+      <p>
+        Our <a href="refund.html">Refund Policy</a> forms part of these Terms. You can request a refund through
+        Paddle (the Merchant of Record) or by writing to kbeautyreg.hq@gmail.com. You can cancel your
+        subscription at any time; a cancellation takes effect at the end of the paid billing period.
+      </p>
+
+      <h2>6. Your data</h2>
+      <ul>
+        <li>You keep all rights in the ingredient watch lists, alert addresses and other data you give us (&ldquo;Customer Data&rdquo;). You grant us a limited licence to process Customer Data only to provide and secure the Service as described in our <a href="privacy.html">Privacy Policy</a>.</li>
+        <li>The Service does not ask for your product formulas or formulation data. The only input we need is your watch list of ingredient names and the address where alerts are delivered.</li>
+        <li>We do not use Customer Data to train any machine-learning model, ours or a third party&rsquo;s.</li>
+        <li>We sign a data-processing agreement with you before a paid subscription starts if you ask for one.</li>
+      </ul>
+
+      <h2>7. Acceptable use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>use the Service for any unlawful purpose, for fraud or spam, or in breach of anyone&rsquo;s intellectual property or privacy rights;</li>
+        <li>probe, scan, overload, disrupt or attempt to gain unauthorised access to the Service or its infrastructure;</li>
+        <li>scrape, copy, resell or redistribute the Service, its API or its records except as expressly permitted in writing;</li>
+        <li>reverse engineer or attempt to extract the underlying database, software or models, or remove any attribution or source links;</li>
+        <li>present the records as official MFDS publications or as legal or regulatory advice, or share access with third parties other than your own personnel and contractors.</li>
+      </ul>
+
+      <h2>8. Intellectual property</h2>
+      <p>
+        We and our licensors own the Service, its software, database compilation, English summaries,
+        documentation, Site content and all related intellectual property. Official MFDS notices and the
+        facts they state are public; we own the selection, normalisation, comparison and English summary of
+        those facts. During your subscription you may use the records for your internal business purposes
+        and within your own products and regulatory processes, but you may not resell or redistribute the
+        raw feed or offer it as a competing dataset. We retain all rights in any feedback you give us.
+      </p>
+
+      <h2>9. Availability, accuracy and disclaimers</h2>
+      <ul>
+        <li>We work to keep the Service available and accurate, but we do not guarantee that it will be uninterrupted, error-free, complete or current, or that every published change will be captured. Always check the official MFDS source link and the Korean original before relying on a record.</li>
+        <li>The Service is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;. To the extent permitted by law, we disclaim all implied warranties, including merchantability, fitness for a particular purpose and non-infringement.</li>
+        <li>We are not responsible for regulatory, product, labelling or commercial decisions you take on the basis of a record or alert.</li>
+      </ul>
+
+      <h2>10. Limitation of liability</h2>
+      <p>
+        To the maximum extent permitted by law, and except for payment obligations, fraud, wilful misconduct or
+        anything that cannot be limited by law, neither party will be liable for any indirect, incidental,
+        special, consequential or punitive damages, or for loss of profits, revenue, data or business
+        opportunity, even if advised of the possibility. Our total aggregate liability arising out of or
+        relating to these Terms or the Service is limited to the amount you paid to us for the Service in the
+        twelve (12) months preceding the event that gave rise to the claim, or USD 100 if you have paid us
+        nothing in that period.
+      </p>
+
+      <h2>11. Suspension and termination</h2>
+      <p>
+        We may suspend or terminate your access if you materially breach these Terms, fail to pay, pose a
+        security or fraud risk, or repeatedly or seriously violate our acceptable-use rules. Where reasonable,
+        we will give you notice and an opportunity to remedy the problem. You may stop using the Service and
+        cancel at any time. Sections that by their nature should survive termination (including intellectual
+        property, disclaimers, liability and governing law) survive.
+      </p>
+
+      <h2>12. Changes to these Terms</h2>
+      <p>
+        We may update these Terms from time to time. The updated version will be posted on this page with a new
+        &ldquo;Last updated&rdquo; date. If a change is material, we will give reasonable advance notice by
+        email. Continued use of the Service after the change takes effect means you accept the updated Terms.
+      </p>
+
+      <h2>13. Governing law</h2>
+      <p>
+        These Terms are governed by the laws of the Republic of Korea, without regard to its conflict-of-laws
+        rules. The courts located in the Republic of Korea have exclusive jurisdiction over disputes arising
+        out of or relating to these Terms or the Service.
+      </p>
+
+      <h2>14. Contact</h2>
+      <p>
+        Questions about these Terms or the Service: kbeautyreg.hq@gmail.com. For billing, refunds and order
+        support you can also contact Paddle, our Merchant of Record, at
+        <a href="https://paddle.net/" rel="noopener">paddle.net</a>.
+      </p>
+
+      <p><a href="index.html">&larr; Back to K-Beauty Reg Diff</a></p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>K-Beauty Reg Diff &mdash; Korea cosmetic ingredient changes as structured diffs.</div>
+    <div>Contact: <a href="mailto:kbeautyreg.hq@gmail.com" style="color:inherit;">kbeautyreg.hq@gmail.com</a></div>
+    <nav class="legal-nav" aria-label="Legal">
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -112,6 +112,11 @@
     .hero { padding: 48px 0 32px; }
     nav { display: none; }
   }
+
+  /* footer legal links */
+  footer .legal-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; }
+  footer .legal-nav a { color: var(--accent); text-decoration: none; }
+  footer .legal-nav a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -395,6 +400,11 @@
   <div class="wrap">
     <div>K-Beauty Reg Diff — Korea cosmetic ingredient changes as structured diffs.</div>
     <div>Contact: <a href="mailto:kbeautyreg.hq@gmail.com" style="color:inherit;">kbeautyreg.hq@gmail.com</a></div>
+    <nav class="legal-nav" aria-label="Legal">
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
     <p class="fine small">
       Source facts and official links only. Not legal or regulatory advice. The Korean original published
       by MFDS prevails. Official source pages are on mfds.go.kr. Not affiliated with the Ministry of
